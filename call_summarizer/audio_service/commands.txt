@@ -1,0 +1,12 @@
+curl -X 'POST'   'http://localhost:8001/transcribe/'   -H 'accept: application/json'   -H 'Content-Type: application/json'   -d '{
+  "audio_file": "99660791.mp3",
+  "bucket_name": "model-holder",
+  "source_folder": "mp3",
+  "destination_folder": "transcribe_res"
+}'
+curl -X 'POST'   'http://localhost:8001/transcribe/'   -H 'accept: application/json'   -H 'Content-Type: application/json'   -d '{
+  "audio_file": "88150108.mp3",
+  "bucket_name": "model-holder",
+  "source_folder": "mp3",
+  "destination_folder": "transcribe_res"
+}'

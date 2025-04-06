@@ -1,0 +1,7 @@
+.env
+.env_copy
+mlf_key.json
+/venv
+/data
+/main_endpoint/google_key
+/spacy/models

@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+vertexai
+google-cloud-aiplatform
+google-cloud-speech
+boto3
+pandas
+asyncio
+python-dotenv
+fuzzywuzzy
+google-cloud-billing
+beeline_portal
+yandexgpt-python
+gliner
+yandexcloud
+psycopg2-binary

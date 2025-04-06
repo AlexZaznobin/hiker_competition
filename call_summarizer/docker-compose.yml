@@ -1,0 +1,49 @@
+services:
+  transcription_service:
+    build:
+      context: ./audio_service
+      dockerfile: Dockerfile
+    container_name: transcription_service
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./audio_service:/app
+      - ./utils:/app/utils  # Mount utils inside the container
+      - .env:/app/.env
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+  endpoint_service:
+    build:
+      context: ./main_endpoint
+      dockerfile: Dockerfile
+    container_name: endpoint_service
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./main_endpoint:/app
+      - ./utils:/app/utils  # Mount utils inside the container
+      - ./.env:/app/.env
+      - ./stcr_key.json:/app/stcr_key.json:rw
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped

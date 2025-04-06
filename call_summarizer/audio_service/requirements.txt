@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+torch
+transformers
+pydub
+pandas
+boto3
+python-dotenv
+pyannote.audio==3.3.2
+pyannote.core==5.0.0
+pyannote.database==5.1.0
+pyannote.metrics==3.2.1
+pyannote.pipeline==3.0.1
+accelerate>=0.26.0
+gliner
